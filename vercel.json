@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/replenishment/daily",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/cron/replenishment/urgent",
+      "schedule": "0 */4 * * *"
+    },
+    {
+      "path": "/api/cron/purchase-orders/retry-send",
+      "schedule": "*/30 * * * *"
+    }
+  ]
+}

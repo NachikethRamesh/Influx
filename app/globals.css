@@ -1,0 +1,249 @@
+/* Define product-specific design tokens inspired by warehouse materials and paper labels. */
+:root {
+  --dock-900: #1f1a17;
+  --dock-800: #2f2622;
+  --dock-700: #483731;
+  --crate-500: #b36a3c;
+  --crate-400: #ce8758;
+  --inventory-ink: #f4efe6;
+  --ledger-line: #74685f;
+  --safe-green: #2f7d56;
+  --alert-amber: #c68130;
+  --risk-red: #bf4a3f;
+  --panel-bg: rgba(40, 31, 27, 0.76);
+}
+
+/* Reset box model for predictable spacing behavior. */
+* {
+  box-sizing: border-box;
+}
+
+/* Apply atmospheric background and readable text defaults. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--inventory-ink);
+  font-family: var(--font-archivo), sans-serif;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(179, 106, 60, 0.28), transparent 40%),
+    radial-gradient(circle at 10% 80%, rgba(47, 125, 86, 0.2), transparent 35%),
+    linear-gradient(140deg, #211915 0%, #332822 55%, #211915 100%);
+}
+
+/* Remove default link styles and keep color inheritance by default. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Standardize button typography and cursor treatment. */
+button {
+  font-family: var(--font-archivo), sans-serif;
+  cursor: pointer;
+}
+
+/* Create reusable utility classes for operational value text. */
+.mono {
+  font-family: var(--font-plex-mono), monospace;
+}
+
+/* Build common page shell layout used by all app pages. */
+.page-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* Style sidebar as a tactile panel with subtle texture line overlays. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px 20px;
+  border-right: 1px solid rgba(206, 135, 88, 0.28);
+  background:
+    linear-gradient(180deg, rgba(58, 44, 38, 0.85), rgba(34, 27, 24, 0.9)),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 24px, rgba(255, 255, 255, 0.03) 25px);
+}
+
+/* Keep nav label styling bold and brand-specific. */
+.brand {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Create nav list spacing rhythm for quick scan. */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Style nav links with tactile hover and active states. */
+.nav-link {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: rgba(244, 239, 230, 0.86);
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+/* Show active state using warm crate color and slight offset. */
+.nav-link.active,
+.nav-link:hover {
+  border-color: rgba(206, 135, 88, 0.42);
+  background-color: rgba(179, 106, 60, 0.18);
+  transform: translateX(2px);
+}
+
+/* Build content region with responsive width and comfortable padding. */
+.content {
+  padding: 28px clamp(18px, 3vw, 44px);
+}
+
+/* Use glass-like panel for cards while preserving contrast. */
+.panel {
+  border: 1px solid rgba(206, 135, 88, 0.3);
+  background: var(--panel-bg);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+/* Build KPI grid with adaptive card sizing across viewport widths. */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Style KPI title with subdued color for hierarchy separation. */
+.kpi-label {
+  margin: 0;
+  color: rgba(244, 239, 230, 0.72);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Style KPI value with mono font to emphasize operational data. */
+.kpi-value {
+  margin: 6px 0 0;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 1.45rem;
+}
+
+/* Add grid helpers for forms with adaptive columns. */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+/* Standardize form labels and input controls. */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.84rem;
+  color: rgba(244, 239, 230, 0.78);
+}
+
+.field input,
+.field textarea,
+.field select {
+  border: 1px solid rgba(206, 135, 88, 0.25);
+  background: rgba(22, 19, 18, 0.64);
+  color: var(--inventory-ink);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+/* Style action buttons with clear primary and secondary treatments. */
+.btn {
+  border-radius: 8px;
+  border: 1px solid rgba(206, 135, 88, 0.34);
+  padding: 9px 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #c47d4d, #b1683b);
+  color: #fffaf2;
+}
+
+.btn-secondary {
+  background: rgba(62, 51, 45, 0.5);
+  color: var(--inventory-ink);
+}
+
+/* Build table style with subtle separators and compact data density. */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid rgba(206, 135, 88, 0.18);
+  padding: 9px 8px;
+  text-align: left;
+  font-size: 0.93rem;
+}
+
+th {
+  color: rgba(244, 239, 230, 0.72);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Define badge styles for statuses and severities. */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.badge-low {
+  background: rgba(47, 125, 86, 0.24);
+  color: #d6ffe9;
+}
+
+.badge-mid {
+  background: rgba(198, 129, 48, 0.24);
+  color: #fff2da;
+}
+
+.badge-high {
+  background: rgba(191, 74, 63, 0.24);
+  color: #ffe3e0;
+}
+
+/* Keep mobile layout practical by collapsing sidebar into top section. */
+@media (max-width: 900px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(206, 135, 88, 0.25);
+  }
+}
